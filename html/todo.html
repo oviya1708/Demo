@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🦄💖To-Do List 🧁✨</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #ff66c4,
+        #ff9de2,
+        #d896ff,
+        #9d7bff,
+        #ffb3e6
+    );
+}
+
+/* Sparkles */
+.sparkle{
+    position:absolute;
+    color:white;
+    animation:twinkle infinite alternate;
+    z-index:0;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:0.3;
+        transform:scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.6);
+    }
+}
+
+/* Floating Cupcakes */
+.cupcake{
+    position:absolute;
+    font-size:35px;
+    animation:floatUp linear infinite;
+    z-index:0;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-150px) rotate(360deg);
+    }
+}
+
+/* Flying Unicorns */
+.unicorn{
+    position:absolute;
+    font-size:45px;
+    animation:fly linear infinite;
+    z-index:0;
+}
+
+@keyframes fly{
+    from{
+        transform:translateX(-150px);
+    }
+    to{
+        transform:translateX(110vw);
+    }
+}
+
+/* Barbie Icons */
+.barbie{
+    position:absolute;
+    font-size:40px;
+    animation:floatBarbie 12s linear infinite;
+    z-index:0;
+}
+
+@keyframes floatBarbie{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120px);
+    }
+}
+
+/* To-Do Card */
+.todo-container{
+    position:relative;
+    z-index:10;
+    width:430px;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 25px rgba(255,255,255,0.4);
+    border:2px solid rgba(255,255,255,0.4);
+}
+
+.todo-container h1{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+    text-shadow:0 0 15px hotpink;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+}
+
+.input-box input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+}
+
+.input-box button{
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    background:#ff1493;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.input-box button:hover{
+    background:#c71585;
+}
+
+ul{
+    list-style:none;
+    margin-top:20px;
+    max-height:300px;
+    overflow-y:auto;
+}
+
+li{
+    background:rgba(255,255,255,0.4);
+    margin:10px 0;
+    padding:12px;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#6a006a;
+    font-weight:bold;
+}
+
+.completed{
+    text-decoration:line-through;
+    opacity:0.6;
+}
+
+.actions button{
+    border:none;
+    padding:6px 10px;
+    border-radius:8px;
+    margin-left:5px;
+    cursor:pointer;
+}
+
+.done{
+    background:#7CFC00;
+}
+
+.delete{
+    background:#ff4d6d;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="todo-container">
+    <h1>💖🦄To-Do List 🧁✨</h1>
+
+    <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Add your magical task...">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+
+/* Sparkles */
+for(let i=0;i<400;i++){
+    let sparkle=document.createElement("div");
+    sparkle.className="sparkle";
+
+    const symbols=["✨","⭐","✦","✧","💖"];
+    sparkle.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+
+    sparkle.style.left=Math.random()*100+"vw";
+    sparkle.style.top=Math.random()*100+"vh";
+    sparkle.style.fontSize=(Math.random()*15+8)+"px";
+    sparkle.style.animationDuration=(Math.random()*3+1)+"s";
+
+    document.body.appendChild(sparkle);
+}
+
+/* Cupcakes */
+for(let i=0;i<15;i++){
+    let cupcake=document.createElement("div");
+    cupcake.className="cupcake";
+    cupcake.innerHTML="🧁";
+
+    cupcake.style.left=Math.random()*100+"vw";
+    cupcake.style.animationDuration=(Math.random()*15+10)+"s";
+    cupcake.style.animationDelay=Math.random()*10+"s";
+
+    document.body.appendChild(cupcake);
+}
+
+/* Unicorns */
+for(let i=0;i<8;i++){
+    let unicorn=document.createElement("div");
+    unicorn.className="unicorn";
+    unicorn.innerHTML="🦄";
+
+    unicorn.style.top=Math.random()*80+"vh";
+    unicorn.style.animationDuration=(Math.random()*20+10)+"s";
+    unicorn.style.animationDelay=Math.random()*10+"s";
+
+    document.body.appendChild(unicorn);
+}
+
+/* Barbie Icons */
+for(let i=0;i<10;i++){
+    let barbie=document.createElement("div");
+    barbie.className="barbie";
+    barbie.innerHTML="";
+
+    barbie.style.left=Math.random()*100+"vw";
+    barbie.style.animationDuration=(Math.random()*12+8)+"s";
+    barbie.style.animationDelay=Math.random()*10+"s";
+
+    document.body.appendChild(barbie);
+}
+
+/* To-Do Functions */
+function addTask(){
+    let input=document.getElementById("taskInput");
+    let text=input.value.trim();
+
+    if(text===""){
+        alert("Please enter a task!");
+        return;
+    }
+
+    let li=document.createElement("li");
+
+    li.innerHTML=`
+        <span>${text}</span>
+        <div class="actions">
+            <button class="done">✓</button>
+            <button class="delete">🗑</button>
+        </div>
+    `;
+
+    li.querySelector(".done").onclick=()=>{
+        li.querySelector("span").classList.toggle("completed");
+    };
+
+    li.querySelector(".delete").onclick=()=>{
+        li.remove();
+    };
+
+    document.getElementById("taskList").appendChild(li);
+
+    input.value="";
+}
+
+document.getElementById("taskInput").addEventListener("keypress",function(e){
+    if(e.key==="Enter"){
+        addTask();
+    }
+});
+</script>
+
+</body>
+</html>
